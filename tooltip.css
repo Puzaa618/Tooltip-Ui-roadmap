@@ -1,0 +1,104 @@
+html
+{
+    margin: 0;
+    padding: 0;
+    font-family: 'Gill Sans MT';
+}
+h1
+{
+    font-size: 1.5rem;
+    max-width: 50%;
+    padding-left: 10px;
+}
+body
+{
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    align-content: center;
+}
+nav
+{
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: black;
+    color: white;
+    font-size: large;
+}
+@keyframes colorAnimation
+{
+    0%{background-color: red;}
+    25%{background-color: orange;}
+    50%{background-color: yellow;}
+    75%{background-color: burlywood;}
+    100%{background-color: brown;}
+}
+@keyframes colorAnimationPointer
+{
+    0%{border-color: red transparent transparent;}
+    25%{border-color: orange transparent transparent;}
+    50%{border-color: yellow transparent transparent;}
+    75%{border-color: burlywood transparent transparent;}
+    100%{border-color: brown transparent transparent;}
+}
+p:hover
+{
+    display: grid;
+    align-items: center;
+    min-width: 100%;
+    min-height: 100%;
+    text-align: center;
+    background-color: grey;
+    cursor: pointer;
+}
+nav>p
+{
+    position: relative;
+}
+nav p>span
+{
+    visibility: hidden;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    background-color: #333;
+    color: white;
+    z-index: 1;
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+p:hover span
+{
+    visibility: visible;
+    opacity: 1;
+}
+span::after
+{
+    content: " ";
+    position: absolute;
+    top: 100%; /* At the bottom of the tooltip */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent; 
+}
+.home-tab
+{
+    color: black;
+    animation-name: colorAnimation;
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+}
+.home-tab::after
+{
+    animation-name: colorAnimationPointer;
+    animation-duration: 7s;
+    animation-iteration-count: infinite; 
+}
